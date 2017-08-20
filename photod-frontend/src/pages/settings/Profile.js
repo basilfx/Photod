@@ -21,31 +21,19 @@ type Props = {
         firstName: string,
         lastName: string,
         username: string,
+        dateJoined: string,
+        lastLogin: string,
     },
-};
-
-/**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    // TODO
 };
 
 /**
  * The component.
  */
-class Profile extends React.Component<DefaultProps, Props, void> {
+class Profile extends React.Component<void, Props, void> {
     /**
      * @inheritdoc
      */
     props: Props;
-
-    /**
-     * @inheritdoc
-     */
-    static defaultProps = {
-
-    };
 
     /**
      * Handle the logout button.
@@ -109,7 +97,7 @@ class Profile extends React.Component<DefaultProps, Props, void> {
     }
 }
 
-const ProfileQuery = gql`
+const Query = gql`
     query Profile {
         me {
             id
@@ -122,7 +110,7 @@ const ProfileQuery = gql`
     }
 `;
 
-export default graphql(ProfileQuery, {
+export default graphql(Query, {
     props({ data: { loading, me } }) {
         return {
             loading,
