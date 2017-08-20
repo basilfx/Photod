@@ -24,7 +24,7 @@
         /* GraphQL */
         "graphql/template-strings": ["error", {
             env: "apollo",
-            schemaJsonFilepath: "schema.json",
+            schemaJsonFilepath: "src/schema.json",
         }],
 
         /* JSDoc */

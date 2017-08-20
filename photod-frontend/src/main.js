@@ -17,12 +17,19 @@ import configureStore from 'modules/configureStore';
 /*
  * Create a GraphQL client for data communication.
  */
-const networkInterface = createNetworkInterface({
-    uri: '/graphql',
-    opts: {
-        credentials: 'include',
-    },
-});
+let networkInterface;
+
+if (process.env.DEMO) {
+    networkInterface = require('demo').default;
+}
+else {
+    networkInterface = createNetworkInterface({
+        uri: '/graphql',
+        opts: {
+            credentials: 'include',
+        },
+    });
+}
 
 const client = new ApolloClient({
     networkInterface,

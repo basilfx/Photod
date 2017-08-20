@@ -68,7 +68,7 @@ class Profile extends React.Component<void, Props, void> {
 
             return (
                 <span title={this.props.me.username}>
-                    this.props.me.firstName;
+                    {this.props.me.firstName}
                 </span>
             );
         };
