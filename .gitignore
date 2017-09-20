@@ -11,3 +11,5 @@ photod-backend/data/
 photod-backend/photod/settings/local.py
 photod-backend/photod/settings/build.py
 photod-backend/photod/database.db
+
+demo/
