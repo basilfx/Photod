@@ -14,17 +14,9 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    className: string;
-    componentClass: ComponentClass,
-};
-
-/**
  * The component.
  */
-export default class NavbarContainer extends React.Component<DefaultProps, Props, void> {
+export default class NavbarContainer extends React.Component<Props> {
     /**
      * @inheritdoc
      */

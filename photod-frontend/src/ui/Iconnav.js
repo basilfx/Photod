@@ -1,5 +1,3 @@
-// @flow
-
 // import autobind from 'autobind-decorator';
 
 import React from 'react';
@@ -24,20 +22,11 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    className: string,
-    componentClass: ComponentClass,
-    direction: IconnavDirection,
-};
-
-/**
  * The Iconnav component.
  *
  * @see https://getuikit.com/docs/iconnav
  */
-export default class Iconnav extends React.Component<DefaultProps, Props, void> {
+export default class Iconnav extends React.Component<Props> {
     /**
      * @inheritdoc
      */

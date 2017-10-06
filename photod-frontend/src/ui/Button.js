@@ -41,22 +41,11 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    className: string,
-    componentClass: ComponentClass,
-    buttonStyle: ButtonStyle,
-    buttonSize: ButtonSize,
-    type: ButtonType,
-};
-
-/**
  * The button component.
  *
  * @see https://getuikit.com/docs/button
  */
-export default class Button extends React.Component<DefaultProps, Props, void> {
+export default class Button extends React.Component<Props> {
     /**
      * @inheritdoc
      */

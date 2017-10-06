@@ -14,7 +14,7 @@ type Props = {
 /**
  * The component.
  */
-export default class Spinner extends React.Component<void, Props, void> {
+export default class Spinner extends React.Component<Props> {
     /**
      * @inheritdoc
      */

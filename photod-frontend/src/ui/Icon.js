@@ -19,22 +19,13 @@ type Props = {
     size?: number,
 };
 
-/**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    className: string,
-    componentClass: ComponentClass,
-    size: number,
-};
-
 // Loads the Icon plugin.
 UIkit.use(Icons);
 
 /**
  * The component.
  */
-export default class Icon extends React.Component<DefaultProps, Props, void> {
+export default class Icon extends React.Component<Props> {
     /**
      * @inheritdoc
      */

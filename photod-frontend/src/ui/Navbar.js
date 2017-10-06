@@ -23,21 +23,11 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    className: string,
-    componentClass: ComponentClass,
-    position: NavbarPosition,
-    hidden: boolean,
-};
-
-/**
  * The Navbar component.
  *
  * @see https://getuikit.com/docs/navbar
  */
-export default class Navbar extends React.Component<DefaultProps, Props, void> {
+export default class Navbar extends React.Component<Props> {
     /**
      * @inheritdoc
      */

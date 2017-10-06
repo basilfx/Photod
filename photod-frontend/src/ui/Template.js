@@ -16,29 +16,13 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    className: string,
-    componentClass: ComponentClass,
-};
-
-/**
  * The component.
  */
-export default class Template extends React.Component<DefaultProps, Props, void> {
+export default class Template extends React.Component<Props> {
     /**
      * @inheritdoc
      */
     props: Props;
-
-    /**
-     * @inheritdoc
-     */
-    static defaultProps = {
-        className: '',
-        componentClass: 'div',
-    };
 
     /**
      * @inheritdoc

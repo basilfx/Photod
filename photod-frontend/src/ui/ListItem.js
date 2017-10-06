@@ -17,18 +17,9 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    active: boolean,
-    className: string,
-    componentClass: ComponentClass,
-};
-
-/**
  * The component.
  */
-export default class ListItem extends React.Component<DefaultProps, Props, void> {
+export default class ListItem extends React.Component<Props> {
     /**
      * @inheritdoc
      */
