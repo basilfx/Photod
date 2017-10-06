@@ -14,7 +14,7 @@ import { graphql, compose } from 'react-apollo';
 
 import { createConnectionProps, fromRelay } from 'utils/graphql';
 
-
+import { gql } from 'react-apollo';
 
 import { fromGlobalId } from 'graphql-relay';
 

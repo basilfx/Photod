@@ -11,8 +11,6 @@ import Navbar from 'ui/Navbar';
 
 import { graphql, gql } from 'react-apollo';
 
-
-
 import LRU from 'lru-cache';
 
 import throttle from 'lodash/throttle';

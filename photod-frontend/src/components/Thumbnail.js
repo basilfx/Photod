@@ -9,7 +9,7 @@ import Icon from 'ui/Icon';
 import duration from 'format-duration';
 import filesize from 'filesize';
 
-
+import { gql } from 'react-apollo';
 
 import type { MediaFile as BaseMediaFile } from './types';
 
