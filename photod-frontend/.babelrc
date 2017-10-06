@@ -11,19 +11,23 @@
     ],
     "plugins": [
         "transform-runtime",
-        "transform-decorators-legacy",
-        "transform-react-display-name",
-        "react-hot-loader/babel"
+        "transform-decorators-legacy"
     ],
     "env": {
         "development": {
-            "plugins": []
+            "plugins": [
+                "transform-react-display-name",
+                "react-hot-loader/babel"
+            ]
         },
         "production": {
             "plugins": [
                 "transform-react-inline-elements",
                 "transform-react-constant-elements",
-                "transform-react-remove-prop-types"
+                "transform-react-remove-prop-types",
+                ["transform-react-pure-components", {
+                    "assignDefaultProps": "hoist",
+                }]
             ]
         }
     }
