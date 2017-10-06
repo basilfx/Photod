@@ -14,7 +14,7 @@ import { graphql, compose } from 'react-apollo';
 
 import { createConnectionProps, fromRelay } from 'utils/graphql';
 
-import gql from 'graphql-tag';
+
 
 import { fromGlobalId } from 'graphql-relay';
 
@@ -38,7 +38,7 @@ type Props = {
 /**
  * The component.
  */
-class AlbumTreeview extends React.Component<void, Props, void> {
+class AlbumTreeview extends React.Component<Props> {
     /**
      * @inheritdoc
      */

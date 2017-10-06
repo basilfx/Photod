@@ -20,16 +20,9 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    // TODO
-};
-
-/**
  * The component.
  */
-class SidebarRight extends React.Component<DefaultProps, Props, void> {
+class SidebarRight extends React.Component<Props> {
     /**
      * @inheritdoc
      */

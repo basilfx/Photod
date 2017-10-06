@@ -21,16 +21,9 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    // TODO
-};
-
-/**
  * The component.
  */
-class SidebarLeft extends React.Component<DefaultProps, Props, void> {
+class SidebarLeft extends React.Component<Props> {
     /**
      * @inheritdoc
      */
@@ -45,7 +38,7 @@ class SidebarLeft extends React.Component<DefaultProps, Props, void> {
 
     /**
      * Handle panel toggeling.
-     * 
+     *
      * @returns {void}
      */
     @autobind handleToggle(): void {

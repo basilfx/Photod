@@ -32,19 +32,11 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    trail: HeaderTrail,
-    search: boolean,
-};
-
-/**
  * The header component.
  *
  * In the header componenent, the breadcrumb and search component are shown.
  */
-export default class Header extends React.Component<DefaultProps, Props, void> {
+export default class Header extends React.Component<Props> {
     /**
      * @inheritdoc
      */

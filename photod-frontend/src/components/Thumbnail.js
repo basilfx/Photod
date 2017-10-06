@@ -9,7 +9,7 @@ import Icon from 'ui/Icon';
 import duration from 'format-duration';
 import filesize from 'filesize';
 
-import gql from 'graphql-tag';
+
 
 import type { MediaFile as BaseMediaFile } from './types';
 
@@ -41,14 +41,6 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    height: number,
-    selected: boolean,
-}
-
-/**
  * Type declaration for MediaFileParser.
  */
 type MediaFileParser = {
@@ -64,7 +56,7 @@ type MediaFileParser = {
 /**
  * Media file thumbnail component.
  */
-export default class Thumbnail extends React.Component<DefaultProps, Props, void> {
+export default class Thumbnail extends React.Component<Props> {
     parseMediaFile: () => MediaFileParser;
 
     props: Props;

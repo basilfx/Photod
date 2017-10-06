@@ -26,13 +26,6 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    // TODO
-};
-
-/**
  * Type declaration for State.
  */
 type State = {
@@ -45,7 +38,7 @@ type State = {
 /**
  * The component.
  */
-export default class MediaList extends React.Component<DefaultProps, Props, State> {
+export default class MediaList extends React.Component<Props, State> {
     /**
      * @inheritdoc
      */

@@ -18,16 +18,9 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    selectedKey: string,
-};
-
-/**
  * The component.
  */
-export default class Menu extends React.Component<DefaultProps, Props, void> {
+export default class Menu extends React.Component<Props> {
     /**
      * @inheritdoc
      */

@@ -15,9 +15,9 @@ import AlbumMediaList from './AlbumMediaList';
 
 import { fromRelay } from 'utils/graphql';
 
-import { graphql } from 'react-apollo';
+import { graphql, gql } from 'react-apollo';
 
-import gql from 'graphql-tag';
+
 
 import type { MediaFile, Album } from 'components/types';
 
@@ -32,16 +32,9 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    // TODO
-};
-
-/**
  * The component.
  */
-class Albums extends React.Component<DefaultProps, Props, void> {
+class Albums extends React.Component<Props> {
     /**
      * @inheritdoc
      */

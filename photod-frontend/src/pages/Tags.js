@@ -16,9 +16,9 @@ import AlphaList from 'components/AlphaList';
 import TagsListView from './TagsListView';
 import TagsMediaList from './TagsMediaList';
 
-import { graphql } from 'react-apollo';
+import { graphql, gql } from 'react-apollo';
 
-import gql from 'graphql-tag';
+
 
 import { createConnectionProps, fromRelay } from 'utils/graphql';
 
@@ -38,7 +38,7 @@ type Props = {
 /**
  * The component.
  */
-class Tags extends React.Component<void, Props, void> {
+class Tags extends React.Component<Props> {
     /**
      * @inheritdoc
      */

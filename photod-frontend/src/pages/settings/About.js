@@ -16,7 +16,7 @@ type Props = {
 /**
  * The component.
  */
-export default class About extends React.Component<void, Props, void> {
+export default class About extends React.Component<Props> {
     /**
      * @inheritdoc
      */

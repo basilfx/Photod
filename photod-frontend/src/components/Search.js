@@ -9,13 +9,13 @@ import ListItem from 'ui/ListItem';
 import Icon from 'ui/Icon';
 import Navbar from 'ui/Navbar';
 
-import { graphql } from 'react-apollo';
+import { graphql, gql } from 'react-apollo';
 
-import gql from 'graphql-tag';
+
 
 import LRU from 'lru-cache';
 
-import { throttle } from 'lodash';
+import throttle from 'lodash/throttle';
 
 /**
  * Type declaration for a list of SearchResults.
@@ -35,12 +35,8 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
+ * Type declaration for State.
  */
-type DefaultProps = {
-    // TODO
-};
-
 type State = {
     results: ?SearchResults,
 }
@@ -48,7 +44,7 @@ type State = {
 /**
  * The component.
  */
-class Search extends React.Component<DefaultProps, Props, State> {
+class Search extends React.Component<Props, State> {
     /**
      * @inheritdoc
      */

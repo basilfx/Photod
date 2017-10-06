@@ -25,7 +25,7 @@ export type Props = {
 /**
  * The component.
  */
-export default class DirectoryMediaList extends React.Component<void, Props, void> {
+export default class DirectoryMediaList extends React.Component<Props> {
     /**
      * @inheritdoc
      */

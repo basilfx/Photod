@@ -28,14 +28,6 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    errorHelp: ErrorHelp,
-    validate: string,
-};
-
-/**
  * Type declaration for Props.
  */
 type Context = {
@@ -59,7 +51,7 @@ type Context = {
  * Validation rules and error messages are set via the `validate` and
  * `errorHelp` properties.
  */
-export default class Validatable extends React.Component<DefaultProps, Props, void> {
+export default class Validatable extends React.Component<Props> {
     /**
      * @inheritdoc
      */

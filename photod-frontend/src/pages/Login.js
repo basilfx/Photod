@@ -28,16 +28,9 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    // TODO
-};
-
-/**
  * The component.
  */
-export default class Login extends React.Component<DefaultProps, Props, void> {
+export default class Login extends React.Component<Props> {
     form: Form;
 
     /**

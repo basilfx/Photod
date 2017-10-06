@@ -10,9 +10,9 @@ import Thumbnail from './Thumbnail';
 
 import { fromRelay } from 'utils/graphql';
 
-import { graphql } from 'react-apollo';
+import { graphql, gql } from 'react-apollo';
 
-import gql from 'graphql-tag';
+
 
 import profile from 'profile';
 
@@ -46,7 +46,7 @@ type Props = {
 /**
  * Lightbox component.
  */
-class Lightbox extends React.Component<void, Props, void> {
+class Lightbox extends React.Component<Props> {
     /**
      * Component properties.
      *

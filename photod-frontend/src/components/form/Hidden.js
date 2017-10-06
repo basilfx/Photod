@@ -24,7 +24,7 @@ type Props = {
  * Compared to HTML input type hidden, this component won't render a HTML
  * element.
  */
-export default class Hidden extends React.Component<void, Props, void> {
+export default class Hidden extends React.Component<Props> {
     /**
      * @inheritdoc
      */

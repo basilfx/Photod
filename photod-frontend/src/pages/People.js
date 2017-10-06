@@ -15,9 +15,9 @@ import PeopleMediaList from './PeopleMediaList';
 
 import { fromRelay } from 'utils/graphql';
 
-import { graphql } from 'react-apollo';
+import { graphql, gql } from 'react-apollo';
 
-import gql from 'graphql-tag';
+
 
 import type { Person } from 'components/types';
 
@@ -32,16 +32,9 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    // TODO
-};
-
-/**
  * The component.
  */
-class People extends React.Component<DefaultProps, Props, void> {
+class People extends React.Component<Props> {
     /**
      * @inheritdoc
      */

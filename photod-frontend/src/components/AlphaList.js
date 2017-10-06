@@ -35,14 +35,6 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    showCount: boolean,
-    groupBy: boolean,
-};
-
-/**
  * List component for alpha-numeric items.
  *
  * The list expects a list of items (ordered if group by is enabled). Each
@@ -53,7 +45,7 @@ type DefaultProps = {
  * item is shown on screen. Additionally, a counter can be shown to show the
  * number of items drawn.
  */
-export default class AlphaList extends React.Component<DefaultProps, Props, void> {
+export default class AlphaList extends React.Component<Props> {
     /**
      * @inheritdoc
      */

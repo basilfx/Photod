@@ -6,9 +6,9 @@ import { Link } from 'react-router-dom';
 
 import ConnectionListView from 'components/ConnectionListView';
 
-import { graphql } from 'react-apollo';
+import { graphql, gql } from 'react-apollo';
 
-import gql from 'graphql-tag';
+
 
 import { createConnectionProps, fromRelay } from 'utils/graphql';
 
@@ -28,7 +28,7 @@ type Props = {
 /**
  * The component.
  */
-class TagsListView extends React.Component<void, Props, void> {
+class TagsListView extends React.Component<Props> {
     /**
      * @inheritdoc
      */

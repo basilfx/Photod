@@ -20,7 +20,7 @@ type State = {
     errors: ?Errors,
 }
 
-export default class FormGroup extends React.Component<void, Props, State> {
+export default class FormGroup extends React.Component<Props, State> {
     /**
      * @inheritdoc
      */

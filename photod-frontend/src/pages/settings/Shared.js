@@ -6,11 +6,9 @@ import React from 'react';
 
 import Icon from 'ui/Icon';
 
-import DateTime from 'components/DateTime';
+import DateTime from 'components/LazyDateTime';
 
-import { graphql } from 'react-apollo';
-
-import gql from 'graphql-tag';
+import { graphql, gql } from 'react-apollo';
 
 import { fromGlobalId } from 'graphql-relay';
 
@@ -27,16 +25,9 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    // TODO
-};
-
-/**
  * The component.
  */
-class Shared extends React.Component<DefaultProps, Props, void> {
+class Shared extends React.Component<Props> {
     /**
      * @inheritdoc
      */

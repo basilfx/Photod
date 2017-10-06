@@ -17,9 +17,9 @@ import DirectoryMediaList from './DirectoryMediaList';
 
 import { fromRelay } from 'utils/graphql';
 
-import { graphql } from 'react-apollo';
+import { graphql, gql } from 'react-apollo';
 
-import gql from 'graphql-tag';
+
 
 import type { MediaFile, Directory } from 'components/types';
 
@@ -34,12 +34,8 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
+ * Type declaration for State.
  */
-type DefaultProps = {
-    // TODO
-};
-
 type State = {
     selection: ?Array<MediaFile>,
 };
@@ -47,7 +43,7 @@ type State = {
 /**
  * The component.
  */
-class Directories extends React.Component<DefaultProps, Props, State> {
+class Directories extends React.Component<Props, State> {
     /**
      * @inheritdoc
      */

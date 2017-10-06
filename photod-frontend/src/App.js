@@ -22,11 +22,6 @@ import { toGlobalId } from 'graphql-relay';
 type Props = {};
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {};
-
-/**
  * Type declaration for State.
  */
 type State = {};
@@ -34,7 +29,7 @@ type State = {};
 /**
  * The component.
  */
-export default class App extends React.Component<DefaultProps, Props, State> {
+export default class App extends React.Component<Props, State> {
     /**
      * @inheritdoc
      */

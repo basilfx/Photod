@@ -12,7 +12,7 @@ type Props = {};
 /**
  * The component.
  */
-export default class Loading extends React.Component<void, Props, void> {
+export default class Loading extends React.Component<Props> {
     /**
      * @inheritdoc
      */

@@ -14,14 +14,6 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    format: string,
-    relative: boolean,
-};
-
-/**
  * Format a given timestamp in a human-friendly format.
  *
  * Refer to the documentation of Moment.js (http://momentjs.com/) for the
@@ -29,7 +21,7 @@ type DefaultProps = {
  *
  * This component takes the timezone from `window.getApplicationTimezone()`.
  */
-export default class DateTime extends React.PureComponent<DefaultProps, Props, void> {
+export default class DateTime extends React.PureComponent<Props> {
     /**
      * @inheritdoc
      */

@@ -8,9 +8,9 @@ import ConnectionListView from 'components/ConnectionListView';
 
 import { fromGlobalId } from 'graphql-relay';
 
-import { graphql } from 'react-apollo';
+import { graphql, gql } from 'react-apollo';
 
-import gql from 'graphql-tag';
+
 
 import { createConnectionProps, fromRelay } from 'utils/graphql';
 
@@ -28,16 +28,9 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    // TODO
-};
-
-/**
  * The component.
  */
-class PeopleListView extends React.Component<DefaultProps, Props, void> {
+class PeopleListView extends React.Component<Props> {
     /**
      * @inheritdoc
      */

@@ -7,7 +7,7 @@ import React from 'react';
 import duration from 'format-duration';
 import filesize from 'filesize';
 
-import DateTime from 'components/DateTime';
+import DateTime from 'components/LazyDateTime';
 
 import type { MediaFile } from './Thumbnail';
 
@@ -19,16 +19,9 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    // TODO
-};
-
-/**
  * The component.
  */
-export default class MediaInfo extends React.Component<DefaultProps, Props, void> {
+export default class MediaInfo extends React.Component<Props> {
     /**
      * @inheritdoc
      */

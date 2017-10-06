@@ -6,11 +6,9 @@ import React from 'react';
 
 import Button from 'ui/Button';
 
-import DateTime from 'components/DateTime';
+import DateTime from 'components/LazyDateTime';
 
-import { graphql } from 'react-apollo';
-
-import gql from 'graphql-tag';
+import { graphql, gql } from 'react-apollo';
 
 /**
  * Type declaration for Props.
@@ -29,7 +27,7 @@ type Props = {
 /**
  * The component.
  */
-class Profile extends React.Component<void, Props, void> {
+class Profile extends React.Component<Props> {
     /**
      * @inheritdoc
      */

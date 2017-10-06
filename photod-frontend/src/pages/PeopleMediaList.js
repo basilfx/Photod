@@ -5,9 +5,9 @@ import React from 'react';
 import ConnectionMediaList from 'components/ConnectionMediaList';
 import Thumbnail from 'components/Thumbnail';
 
-import { graphql } from 'react-apollo';
+import { graphql, gql } from 'react-apollo';
 
-import gql from 'graphql-tag';
+
 
 import { createConnectionProps, fromRelay } from 'utils/graphql';
 
@@ -29,7 +29,7 @@ type Props = {
 /**
  * The component.
  */
-class PeopleMediaList extends React.Component<void, Props, void> {
+class PeopleMediaList extends React.Component<Props> {
     /**
      * @inheritdoc
      */

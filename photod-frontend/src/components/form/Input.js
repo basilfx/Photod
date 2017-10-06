@@ -30,17 +30,9 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    className: string,
-    multiple: boolean,
-};
-
-/**
  * Wrapper for FormControl component that adds validation.
  */
-export default class Input extends React.Component<DefaultProps, Props, void> {
+export default class Input extends React.Component<Props> {
     /**
      * The rendered input element.
      *

@@ -28,13 +28,6 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-
-};
-
-/**
  * Type declaration for State.
  */
 type State = {
@@ -44,7 +37,7 @@ type State = {
 /**
  * The component.
  */
-class Interface extends React.Component<DefaultProps, Props, State> {
+class Interface extends React.Component<Props, State> {
     /**
      * @inheritdoc
      */

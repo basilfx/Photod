@@ -39,7 +39,7 @@ type Context = {
  * When the form is submitted, values are validated. On successful validation,
  * the `onValidSubmit` is invoked, `onInvalidSubmit` otherwise.
  */
-export default class Form extends React.Component<void, Props, void> {
+export default class Form extends React.Component<Props> {
     /**
      * @inheritdoc
      */

@@ -6,9 +6,7 @@ import React from 'react';
 
 import profile from 'profile';
 
-import { graphql } from 'react-apollo';
-
-import gql from 'graphql-tag';
+import { graphql, gql } from 'react-apollo';
 
 /**
  * Type declaration for Props.
@@ -21,16 +19,9 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    // TODO
-};
-
-/**
  * The component.
  */
-class Statistics extends React.Component<DefaultProps, Props, void> {
+class Statistics extends React.Component<Props> {
     /**
      * @inheritdoc
      */

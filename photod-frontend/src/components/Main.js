@@ -18,16 +18,9 @@ type Props = {
 };
 
 /**
- * Type declaration for DefaultProps.
- */
-type DefaultProps = {
-    // TODO
-};
-
-/**
  * The component.
  */
-export default class Main extends React.Component<DefaultProps, Props, void> {
+export default class Main extends React.Component<Props> {
     /**
      * @inheritdoc
      */
