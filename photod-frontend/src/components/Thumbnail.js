@@ -177,8 +177,12 @@ export default class Thumbnail extends React.Component<Props> {
         const mediaFile = this.props.mediaFile;
         const thumbnails = mediaFile.thumbnails;
 
+        if (!thumbnails || !thumbnails[0] || !thumbnails[0].url) {
+            return this.parseUnknown();
+        }
+
         return {
-            src: thumbnails.length ? thumbnails[0].url : this.props.mediaFile.url,
+            src: thumbnails[0].url,
             backgroundColor: mediaFile.palette.length ? mediaFile.palette[0].color : '#fff',
             width: mediaFile.width || 0,
             height: mediaFile.height || 0,
@@ -201,8 +205,12 @@ export default class Thumbnail extends React.Component<Props> {
         const mediaFile = this.props.mediaFile;
         const filmstrips = mediaFile.filmstrips;
 
+        if (!filmstrips || !filmstrips[0] || !filmstrips[0].url) {
+            return this.parseUnknown();
+        }
+
         return {
-            src: filmstrips.length ? filmstrips[0].url : require('images/filmstrip.svg'),
+            src: filmstrips[0].url,
             backgroundColor: '#ffffff',
             width: filmstrips[0].width / filmstrips[0].frames,
             height: filmstrips[0].height,
