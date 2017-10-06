@@ -9,10 +9,12 @@ import Directories from 'pages/Directories';
 import Favorites from 'pages/Favorites';
 import Locations from 'pages/Locations';
 import Login from 'pages/Login';
-import NotFound from 'pages/NotFound';
 import People from 'pages/People';
 import Settings from 'pages/Settings';
 import Tags from 'pages/Tags';
+
+import NotFound from 'pages/NotFound';
+import Error from 'pages/Error';
 
 import { toGlobalId } from 'graphql-relay';
 
@@ -24,7 +26,9 @@ type Props = {};
 /**
  * Type declaration for State.
  */
-type State = {};
+type State = {
+    hasError: boolean,
+};
 
 /**
  * The component.
@@ -43,7 +47,27 @@ export default class App extends React.Component<Props, State> {
     /**
      * @inheritdoc
      */
-    static defaultProps = {};
+    constructor() {
+        super();
+
+        this.state = {
+            hasError: false,
+        };
+    }
+
+    /**
+     * @inheritdoc
+     */
+    componentDidCatch(error: Error, info: mixed) {
+        if (process.env.NODE_ENV === 'production') {
+            this.setState({
+                hasError: true,
+            });
+        }
+
+        // Handle the error.
+        void (error);
+    }
 
     /**
      * @inheritdoc
@@ -51,7 +75,7 @@ export default class App extends React.Component<Props, State> {
     render() {
         return (
             <Router>
-                <Switch>
+                {this.state.hasError ? <Error /> : <Switch>
                     <Redirect exact from='/' to='/directories'/>
 
                     <Route exact path='/login' component={
@@ -60,42 +84,42 @@ export default class App extends React.Component<Props, State> {
 
                     <Route exact name='directories' path='/directories/:id?' component={
                         ({ match }) => (
-                            <Directories key='directories' id={match.params.id && toGlobalId('Directory', match.params.id)} />
+                            <Directories id={match.params.id && toGlobalId('Directory', match.params.id)} />
                         )
                     } />
                     <Route exact path='/albums/:id?' component={
                         ({ match }) => (
-                            <Albums key='albums' id={match.params.id && toGlobalId('Album', match.params.id)} />
+                            <Albums id={match.params.id && toGlobalId('Album', match.params.id)} />
                         )
                     } />
                     <Route exact path='/favorites/:page?' component={
                         ({ match }) => (
-                            <Favorites key='favorites' page={match.params.page} />
+                            <Favorites page={match.params.page} />
                         )
                     } />
                     <Route exact path='/tags/:tag?' component={
                         ({ match }) => (
-                            <Tags key='tags' tag={match.params.tag} />
+                            <Tags tag={match.params.tag} />
                         )
                     } />
                     <Route exact path='/people/:id?' component={
                         ({ match }) => (
-                            <People key='people' id={match.params.id && toGlobalId('Person', match.params.id)} />
+                            <People id={match.params.id && toGlobalId('Person', match.params.id)} />
                         )
                     } />
                     <Route exact path='/locations' component={
                         ({ match }) => (
-                            <Locations key='locations' />
+                            <Locations />
                         )
                     } />
                     <Route exact path='/settings/:page?' component={
                         ({ match }) => (
-                            <Settings key='settings' page={match.params.page} />
+                            <Settings page={match.params.page} />
                         )
                     } />
 
                     <Route component={NotFound} />
-                </Switch>
+                </Switch>}
             </Router>
         );
     }
