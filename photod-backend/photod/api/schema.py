@@ -283,6 +283,24 @@ class Job(DjangoObjectType):
         interfaces = (relay.Node, )
 
 
+class Location(DjangoObjectType):
+    class Meta:
+        model = models.Location
+        exclude_fields = ('point', )
+        interfaces = (relay.Node, )
+
+    latitude = graphene.String()
+    longitude = graphene.String()
+
+    def resolve_longitude(self, args, context, info):
+        if self.point:
+            return self.point.x
+
+    def resolve_latitude(self, args, context, info):
+        if self.point:
+            return self.point.y
+
+
 class SearchResult(graphene.ObjectType):
     model = graphene.String()
     pk = graphene.ID()

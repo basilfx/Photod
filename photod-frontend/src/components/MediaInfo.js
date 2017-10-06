@@ -9,6 +9,8 @@ import filesize from 'filesize';
 
 import DateTime from 'components/LazyDateTime';
 
+import Icon from 'ui/Icon';
+
 import type { MediaFile } from './Thumbnail';
 
 /**
@@ -95,7 +97,12 @@ export default class MediaInfo extends React.Component<Props> {
 
                 {mediaFile.locationsCount > 0 && <dl className='uk-description-list'>
                     <dt>Locations</dt>
-                    <dd>{mediaFile.locationsCount}</dd>
+                    <dd>
+                        {mediaFile.locationsCount} {mediaFile.locationsCount > 0 &&
+                            <a href={`https://www.google.com/maps/search/?api=1&query=${mediaFile.locations[0].latitude},${mediaFile.locations[0].longitude}`} target='_blank'>
+                                <Icon icon='location' />
+                            </a>}
+                    </dd>
                 </dl>}
 
                 {mediaFile.palette.length > 0 && <dl className='uk-description-list'>

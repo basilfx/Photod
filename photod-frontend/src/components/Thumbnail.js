@@ -351,5 +351,14 @@ Thumbnail.fragment = gql`
                 }
             }
         }
+        locations {
+            edges {
+                node {
+                    id
+                    latitude
+                    longitude
+                }
+            }
+        }
     }
 `;
