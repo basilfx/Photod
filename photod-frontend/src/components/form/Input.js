@@ -105,12 +105,36 @@ export default class Input extends React.Component<Props> {
 
         const formGroup = this.context.formGroup;
 
-        const type = this.props.type === 'checkbox' ? 'uk-checkbox' : 'uk-input';
+        let type;
+
+        if (this.props.type === 'checkbox') {
+            type = 'uk-checkbox';
+        }
+        else if (this.props.type === 'textarea') {
+            type = 'uk-textarea';
+        }
+        else {
+            type = 'uk-input';
+        }
+
         const newClassName = `${type} ${formGroup && formGroup.state.errors ? 'uk-form-danger' : ''} ${String(className)}`.trim();
+
+        let control;
+
+        if (this.props.type === 'textarea') {
+            control = (
+                <textarea ref={element => (this.input = element)} className={newClassName} name={name} {...props} />
+            );
+        }
+        else {
+            control = (
+                <input ref={element => (this.input = element)} className={newClassName} name={name} {...props} />
+            );
+        }
 
         return (
             <Validatable errorHelp={errorHelp} getValue={this.getValue} name={name} validate={validate}>
-                <input ref={element => (this.input = element)} className={newClassName} name={name} {...props} />
+                {control}
             </Validatable>
         );
     }
