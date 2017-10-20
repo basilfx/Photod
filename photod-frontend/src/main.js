@@ -5,10 +5,14 @@ import ReactDOM from 'react-dom';
 
 import { AppContainer } from 'react-hot-loader';
 
+import { ApolloProvider } from 'react-apollo';
+
 import App from './App';
 
-import ApolloClient, { createNetworkInterface } from 'apollo-client';
-import { ApolloProvider } from 'react-apollo';
+import ApolloClient from 'apollo-client';
+import { createHttpLink } from 'apollo-link-http';
+import { InMemoryCache, IntrospectionFragmentMatcher } from 'apollo-cache-inmemory';
+import introspectionQueryResultData from 'graphql/fragmentTypes.json';
 
 import { refresh } from 'modules/settings/actions';
 
@@ -17,23 +21,19 @@ import configureStore from 'modules/configureStore';
 /*
  * Create a GraphQL client for data communication.
  */
-let networkInterface;
-
 if (process.env.DEMO) {
-    networkInterface = require('demo').default;
+    throw new Error('Currently not supported.');
 }
-else {
-    networkInterface = createNetworkInterface({
-        uri: '/graphql',
-        opts: {
-            credentials: 'include',
-        },
-    });
-}
+
+const fragmentMatcher = new IntrospectionFragmentMatcher({
+    introspectionQueryResultData,
+});
 
 const client = new ApolloClient({
-    networkInterface,
-    shouldBatch: true,
+    link: createHttpLink({ uri: '/graphql' }),
+    cache: new InMemoryCache({
+        fragmentMatcher,
+    }),
 });
 
 /*
