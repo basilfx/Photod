@@ -49,3 +49,15 @@ if False:
     # Add raven to the list of installed apps, unless DEBUG is True.
     if not DEBUG:
         INSTALLED_APPS = INSTALLED_APPS + ['raven.contrib.django.raven_compat']
+
+
+# Query inspector
+# https://github.com/dobarkod/django-queryinspect
+
+if False:
+    MIDDLEWARE = MIDDLEWARE + [
+        'qinspect.middleware.QueryInspectMiddleware'
+    ]
+
+    QUERY_INSPECT_ENABLED = True
+    QUERY_INSPECT_LOG_QUERIES = True
