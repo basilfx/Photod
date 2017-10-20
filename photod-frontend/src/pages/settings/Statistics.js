@@ -80,6 +80,16 @@ class Statistics extends React.Component<Props> {
                     <dd>{profile.mimeTypes.join(', ')}</dd>
                 </dl>
 
+                <dl className='uk-description-list'>
+                    <dt>Preferred thumbnail size</dt>
+                    <dd>{profile.thumbnail.width}x{profile.thumbnail.height}</dd>
+                </dl>
+
+                <dl className='uk-description-list'>
+                    <dt>Preferred image size</dt>
+                    <dd>{profile.lightbox.width}x{profile.lightbox.height}</dd>
+                </dl>
+
                 <h4>Active jobs</h4>
 
                 {this.renderJobs()}
