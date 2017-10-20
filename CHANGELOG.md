@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.0.4
+Released 20 October 2017
+
+Highlights:
+* Fixed: thumbnails of incorrect size returned.
+* Fixed: missing credentials when accessing GraphQL API.
+
+The full list of commits can be found [here](https://github.com/basilfx/Photod/compare/v0.0.3...v0.0.4).
+
 ## v0.0.3
 Released 20 October 2017
 
