@@ -1,0 +1,1 @@
+{"__schema":{"types":[{"kind":"INTERFACE","name":"Node","possibleTypes":[{"name":"MediaFile"},{"name":"Directory"},{"name":"Album"},{"name":"Tag"},{"name":"Face"},{"name":"Person"},{"name":"Text"},{"name":"Palette"},{"name":"Location"},{"name":"Share"},{"name":"User"},{"name":"Thumbnail"},{"name":"Filmstrip"},{"name":"Job"}]}]}}
