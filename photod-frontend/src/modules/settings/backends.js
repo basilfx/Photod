@@ -9,7 +9,7 @@ export default [
         get: () => {
             return localStorage.get('settings', {});
         },
-        set: (dispatch, state, settings): void => {
+        set: (dispatch: Dispatch<*>, state: any, settings: { [string]: any }): void => {
             localStorage.set('settings', settings);
         },
     },
@@ -18,17 +18,17 @@ export default [
         get: () => {
             return sessionStorage.get('settings', {});
         },
-        set: (dispatch, state, settings): void => {
+        set: (dispatch: Dispatch<*>, state: any, settings: { [string]: any }): void => {
             sessionStorage.set('settings', settings);
         },
     },
     {
         scope: 'user',
-        get: (state) => {
-            return {};
+        get: () => {
+            return localStorage.get('user-settings', {});
         },
-        set: (dispatch, state, settings): void => {
-            void 0;
+        set: (dispatch: Dispatch<*>, state: any, settings: { [string]: any }): void => {
+            localStorage.set('user-settings', settings);
         },
     },
 ];

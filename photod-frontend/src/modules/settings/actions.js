@@ -4,8 +4,8 @@ import actionTypes from './actionTypes';
 import backends from './backends';
 import defaultSettings from './defaultSettings';
 
-export function set(settings) {
-    return (dispatch, getState) => {
+export function set(settings: { [string]: any }) {
+    return (dispatch: Dispatch<*>, getState: () => any) => {
         const state = getState();
 
         const dirtyBackends = [];
@@ -38,7 +38,7 @@ export function set(settings) {
                 }
             }
 
-            for (const backend of Object.values(backends)) {
+            for (const backend: any of Object.values(backends)) {
                 if (backend.scope === dirtyBackend) {
                     backend.set(dispatch, state, backendSettings);
                 }
@@ -53,9 +53,9 @@ export function set(settings) {
 }
 
 export function refresh() {
-    return (dispatch, getState) => {
+    return (dispatch: Dispatch<*>, getState: () => any) => {
         // Load the default settings firt.
-        const settings = {}
+        const settings = {};
 
         for (const key in defaultSettings) {
             settings[key] = defaultSettings[key].default;
@@ -64,7 +64,7 @@ export function refresh() {
         // Then override defaults with settings from the other backends.
         const state = getState();
 
-        for (const backend of Object.values(backends)) {
+        for (const backend: any of Object.values(backends)) {
             const scopedSettings = backend.get(state);
 
             // The settings must be of the correct type and scope.
@@ -76,8 +76,8 @@ export function refresh() {
                 }
 
                 if (defaultSetting.scope === backend.scope) {
-                    if (typeof scopedSettings[key] === defaultSetting.type) {
-                        settings[key] = scopedSettings.get(key);
+                    if (String(typeof scopedSettings[key]) === defaultSetting.type) {
+                        settings[key] = scopedSettings[key];
                     }
                 }
             }
