@@ -1,6 +1,6 @@
 from django.urls import reverse
 from django.shortcuts import get_object_or_404
-from django.db.models import IntegerField, Case, Value, When
+from django.db.models import IntegerField, F, Func, Case, Value, When
 from django.contrib.auth import get_user_model
 
 from haystack.query import SearchQuerySet
@@ -30,17 +30,12 @@ class ProfileFilter(django_filters.Filter):
         annotations = {}
         orderings = []
 
-        # Perform greater-than-equal lookup on width, height and quality.
+        # Perform smallest error lookup on width, height and quality.
         for field in ("width", "height", "quality"):
             if field in profile:
-                annotations["%s_ordered" % field] = Case(
-                    When(**{
-                        ("%s__gte" % field): profile[field], "then": Value(0)
-                    }),
-                    default=Value(1),
-                    output_field=IntegerField()
-                )
-                orderings += ["%s_ordered" % field, "-%s" % field]
+                annotations["%s_ordered" % field] = \
+                    Func(F(field) - profile[field], function='ABS')
+                orderings += ["%s_ordered" % field]
 
         # Perform inclusion of MIME type.
         if "mimeType" in profile:
