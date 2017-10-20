@@ -20,32 +20,32 @@ declare type Query = {
   /** The ID of the object */
   node: ?Node;
   /** The ID of the object */
-  mediaFile: ?MediaFile;
-  mediaFiles: ?MediaFileConnection;
+  mediaFile: ?MediaFileType;
+  mediaFiles: ?MediaFileTypeConnection;
   /** The ID of the object */
-  tag: ?Tag;
-  tags: ?TagConnection;
-  faces: ?FaceConnection;
+  tag: ?TagType;
+  tags: ?TagTypeConnection;
+  faces: ?FaceTypeConnection;
   /** The ID of the object */
-  person: ?Person;
-  persons: ?PersonConnection;
+  person: ?PersonType;
+  persons: ?PersonTypeConnection;
   /** The ID of the object */
-  album: ?Album;
-  albums: ?AlbumConnection;
+  album: ?AlbumType;
+  albums: ?AlbumTypeConnection;
   /** The ID of the object */
-  directory: ?Directory;
-  directories: ?DirectoryConnection;
-  shares: ?ShareConnection;
-  jobs: ?JobConnection;
-  me: ?User;
+  directory: ?DirectoryType;
+  directories: ?DirectoryTypeConnection;
+  shares: ?ShareTypeConnection;
+  jobs: ?JobTypeConnection;
+  me: ?UserType;
 }
 
 /**
   An object with an ID
 */
-declare type Node = MediaFile | Directory | Album | Tag | Face | Person | Text | Palette | Share | User | Thumbnail | Filmstrip | Job;
+declare type Node = MediaFileType | DirectoryType | AlbumType | TagType | FaceType | PersonType | TextType | PaletteType | LocationType | ShareType | UserType | ThumbnailType | FilmstripType | JobType;
 
-declare type MediaFile = {
+declare type MediaFileType = {
   /** The ID of the object. */
   id: string;
   created: any;
@@ -55,9 +55,9 @@ declare type MediaFile = {
   digest: string;
   version: number;
   name: ?string;
-  directory: ?Directory;
-  albums: ?AlbumConnection;
-  tags: ?TagConnection;
+  directory: ?DirectoryType;
+  albums: ?AlbumTypeConnection;
+  tags: ?TagTypeConnection;
   fileSize: ?number;
   width: ?number;
   height: ?number;
@@ -66,19 +66,20 @@ declare type MediaFile = {
   orientation: ?number;
   flip: ?boolean;
   recorded: ?any;
-  faces: ?FaceConnection;
-  texts: ?TextConnection;
-  palette: ?PaletteConnection;
-  shared: ?ShareConnection;
-  thumbnails: ?ThumbnailConnection;
-  filmstrips: ?FilmstripConnection;
+  faces: ?FaceTypeConnection;
+  texts: ?TextTypeConnection;
+  palette: ?PaletteTypeConnection;
+  locations: ?LocationTypeConnection;
+  shared: ?ShareTypeConnection;
+  thumbnails: ?ThumbnailTypeConnection;
+  filmstrips: ?FilmstripTypeConnection;
   url: ?string;
   facesCount: ?number;
   locationsCount: ?number;
   starred: ?boolean;
 }
 
-declare type Directory = {
+declare type DirectoryType = {
   /** The ID of the object. */
   id: string;
   path: string;
@@ -86,17 +87,17 @@ declare type Directory = {
   numchild: number;
   fullPath: string;
   name: string;
-  mediaFiles: ?MediaFileConnection;
-  children: ?DirectoryConnection;
+  mediaFiles: ?MediaFileTypeConnection;
+  children: ?DirectoryTypeConnection;
   childrenCount: ?number;
   totalChildrenCount: ?number;
   mediaFilesCount: ?number;
   totalMediaFilesCount: ?number;
 }
 
-declare type MediaFileConnection = {
+declare type MediaFileTypeConnection = {
   pageInfo: PageInfo;
-  edges: Array<MediaFileEdge>;
+  edges: Array<MediaFileTypeEdge>;
 }
 
 declare type PageInfo = {
@@ -110,38 +111,38 @@ declare type PageInfo = {
   endCursor: ?string;
 }
 
-declare type MediaFileEdge = {
+declare type MediaFileTypeEdge = {
   /** The item at the end of the edge */
-  node: ?MediaFile;
+  node: ?MediaFileType;
   /** A cursor for use in pagination */
   cursor: string;
 }
 
-declare type DirectoryConnection = {
+declare type DirectoryTypeConnection = {
   pageInfo: PageInfo;
-  edges: Array<DirectoryEdge>;
+  edges: Array<DirectoryTypeEdge>;
 }
 
-declare type DirectoryEdge = {
+declare type DirectoryTypeEdge = {
   /** The item at the end of the edge */
-  node: ?Directory;
+  node: ?DirectoryType;
   /** A cursor for use in pagination */
   cursor: string;
 }
 
-declare type AlbumConnection = {
+declare type AlbumTypeConnection = {
   pageInfo: PageInfo;
-  edges: Array<AlbumEdge>;
+  edges: Array<AlbumTypeEdge>;
 }
 
-declare type AlbumEdge = {
+declare type AlbumTypeEdge = {
   /** The item at the end of the edge */
-  node: ?Album;
+  node: ?AlbumType;
   /** A cursor for use in pagination */
   cursor: string;
 }
 
-declare type Album = {
+declare type AlbumType = {
   /** The ID of the object. */
   id: string;
   path: string;
@@ -150,84 +151,84 @@ declare type Album = {
   created: any;
   modified: any;
   name: string;
-  mediaFiles: ?MediaFileConnection;
-  children: ?AlbumConnection;
+  mediaFiles: ?MediaFileTypeConnection;
+  children: ?AlbumTypeConnection;
   childrenCount: ?number;
   totalChildrenCount: ?number;
   mediaFilesCount: ?number;
   totalMediaFilesCount: ?number;
 }
 
-declare type TagConnection = {
+declare type TagTypeConnection = {
   pageInfo: PageInfo;
-  edges: Array<TagEdge>;
+  edges: Array<TagTypeEdge>;
 }
 
-declare type TagEdge = {
+declare type TagTypeEdge = {
   /** The item at the end of the edge */
-  node: ?Tag;
+  node: ?TagType;
   /** A cursor for use in pagination */
   cursor: string;
 }
 
-declare type Tag = {
+declare type TagType = {
   /** The ID of the object. */
   id: string;
   label: string;
-  mediaFiles: ?MediaFileConnection;
+  mediaFiles: ?MediaFileTypeConnection;
 }
 
-declare type FaceConnection = {
+declare type FaceTypeConnection = {
   pageInfo: PageInfo;
-  edges: Array<FaceEdge>;
+  edges: Array<FaceTypeEdge>;
 }
 
-declare type FaceEdge = {
+declare type FaceTypeEdge = {
   /** The item at the end of the edge */
-  node: ?Face;
+  node: ?FaceType;
   /** A cursor for use in pagination */
   cursor: string;
 }
 
-declare type Face = {
+declare type FaceType = {
   /** The ID of the object. */
   id: string;
-  mediaFile: MediaFile;
+  mediaFile: MediaFileType;
   path: string;
   x1: number;
   y1: number;
   x2: number;
   y2: number;
-  person: ?Person;
+  person: ?PersonType;
   isConfirmed: boolean;
   isIgnored: boolean;
   isManual: boolean;
 }
 
-declare type Person = {
+declare type PersonType = {
   /** The ID of the object. */
   id: string;
   name: string;
-  faces: ?FaceConnection;
+  faces: ?FaceTypeConnection;
   facesCount: ?number;
 }
 
-declare type TextConnection = {
+declare type TextTypeConnection = {
   pageInfo: PageInfo;
-  edges: Array<TextEdge>;
+  edges: Array<TextTypeEdge>;
 }
 
-declare type TextEdge = {
+declare type TextTypeEdge = {
   /** The item at the end of the edge */
-  node: ?Text;
+  node: ?TextType;
   /** A cursor for use in pagination */
   cursor: string;
 }
 
-declare type Text = {
+declare type TextType = {
   /** The ID of the object. */
   id: string;
-  mediaFile: MediaFile;
+  mediaFile: MediaFileType;
   x1: number;
   y1: number;
   x2: number;
@@ -236,46 +237,67 @@ declare type Text = {
   confidence: number;
 }
 
-declare type PaletteConnection = {
+declare type PaletteTypeConnection = {
   pageInfo: PageInfo;
-  edges: Array<PaletteEdge>;
+  edges: Array<PaletteTypeEdge>;
 }
 
-declare type PaletteEdge = {
+declare type PaletteTypeEdge = {
   /** The item at the end of the edge */
-  node: ?Palette;
+  node: ?PaletteType;
   /** A cursor for use in pagination */
   cursor: string;
 }
 
-declare type Palette = {
+declare type PaletteType = {
   /** The ID of the object. */
   id: string;
-  mediaFile: MediaFile;
+  mediaFile: MediaFileType;
   color: string;
   prominence: number;
   classifiedColor: string;
 }
 
-declare type ShareConnection = {
+declare type LocationTypeConnection = {
   pageInfo: PageInfo;
-  edges: Array<ShareEdge>;
+  edges: Array<LocationTypeEdge>;
 }
 
-declare type ShareEdge = {
+declare type LocationTypeEdge = {
   /** The item at the end of the edge */
-  node: ?Share;
+  node: ?LocationType;
   /** A cursor for use in pagination */
   cursor: string;
 }
 
-declare type Share = {
+declare type LocationType = {
+  /** The ID of the object. */
+  id: string;
+  mediaFile: MediaFileType;
+  geocode: ?string;
+  latitude: ?string;
+  longitude: ?string;
+}
+
+declare type ShareTypeConnection = {
+  pageInfo: PageInfo;
+  edges: Array<ShareTypeEdge>;
+}
+
+declare type ShareTypeEdge = {
+  /** The item at the end of the edge */
+  node: ?ShareType;
+  /** A cursor for use in pagination */
+  cursor: string;
+}
+
+declare type ShareType = {
   /** The ID of the object. */
   id: string;
   created: any;
   modified: any;
-  mediaFile: MediaFile;
-  user: User;
+  mediaFile: MediaFileType;
+  user: UserType;
   data: ?string;
   token: string;
   views: number;
@@ -283,7 +305,7 @@ declare type Share = {
   url: ?string;
 }
 
-declare type User = {
+declare type UserType = {
   /** The ID of the object. */
   id: string;
   lastLogin: ?any;
@@ -299,25 +321,25 @@ declare type User = {
   /** Designates whether this user should be treated as active. Unselect this instead of deleting accounts. */
   isActive: boolean;
   dateJoined: any;
-  shared: ?ShareConnection;
+  shared: ?ShareTypeConnection;
 }
 
-declare type ThumbnailConnection = {
+declare type ThumbnailTypeConnection = {
   pageInfo: PageInfo;
-  edges: Array<ThumbnailEdge>;
+  edges: Array<ThumbnailTypeEdge>;
 }
 
-declare type ThumbnailEdge = {
+declare type ThumbnailTypeEdge = {
   /** The item at the end of the edge */
-  node: ?Thumbnail;
+  node: ?ThumbnailType;
   /** A cursor for use in pagination */
   cursor: string;
 }
 
-declare type Thumbnail = {
+declare type ThumbnailType = {
   /** The ID of the object. */
   id: string;
-  mediaFile: MediaFile;
+  mediaFile: MediaFileType;
   path: string;
   mimeType: string;
   width: number;
@@ -327,22 +349,22 @@ declare type Thumbnail = {
   url: ?string;
 }
 
-declare type FilmstripConnection = {
+declare type FilmstripTypeConnection = {
   pageInfo: PageInfo;
-  edges: Array<FilmstripEdge>;
+  edges: Array<FilmstripTypeEdge>;
 }
 
-declare type FilmstripEdge = {
+declare type FilmstripTypeEdge = {
   /** The item at the end of the edge */
-  node: ?Filmstrip;
+  node: ?FilmstripType;
   /** A cursor for use in pagination */
   cursor: string;
 }
 
-declare type Filmstrip = {
+declare type FilmstripType = {
   /** The ID of the object. */
   id: string;
-  mediaFile: MediaFile;
+  mediaFile: MediaFileType;
   path: string;
   mimeType: string;
   frames: number;
@@ -353,31 +375,31 @@ declare type Filmstrip = {
   url: ?string;
 }
 
-declare type PersonConnection = {
+declare type PersonTypeConnection = {
   pageInfo: PageInfo;
-  edges: Array<PersonEdge>;
+  edges: Array<PersonTypeEdge>;
 }
 
-declare type PersonEdge = {
+declare type PersonTypeEdge = {
   /** The item at the end of the edge */
-  node: ?Person;
+  node: ?PersonType;
   /** A cursor for use in pagination */
   cursor: string;
 }
 
-declare type JobConnection = {
+declare type JobTypeConnection = {
   pageInfo: PageInfo;
-  edges: Array<JobEdge>;
+  edges: Array<JobTypeEdge>;
 }
 
-declare type JobEdge = {
+declare type JobTypeEdge = {
   /** The item at the end of the edge */
-  node: ?Job;
+  node: ?JobType;
   /** A cursor for use in pagination */
   cursor: string;
 }
 
-declare type Job = {
+declare type JobType = {
   /** The ID of the object. */
   id: string;
   created: any;
@@ -397,15 +419,18 @@ declare type Mutation = {
 }
 
 declare type Search = {
-  results: ?Array<SearchResult>;
+  results: ?Array<SearchResultType>;
 }
 
-declare type SearchResult = {
+declare type SearchResultType = {
+  description: ?string;
   model: ?string;
-  pk: ?string;
+  result: ?SearchResultObjectType;
   score: ?number;
   text: ?string;
 }
+
+declare type SearchResultObjectType = AlbumType | DirectoryType | MediaFileType | PersonType | TagType;
 
 declare type Star = {
   star: ?boolean;

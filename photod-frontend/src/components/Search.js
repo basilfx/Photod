@@ -4,6 +4,8 @@ import autobind from 'autobind-decorator';
 
 import React from 'react';
 
+import { Link } from 'react-router-dom';
+
 import List from 'ui/List';
 import ListItem from 'ui/ListItem';
 import Icon from 'ui/Icon';
@@ -11,32 +13,25 @@ import Navbar from 'ui/Navbar';
 
 import { graphql, gql } from 'react-apollo';
 
+import { getUrl } from 'urls';
+
 import LRU from 'lru-cache';
 
 import throttle from 'lodash/throttle';
 
 /**
- * Type declaration for a list of SearchResults.
- */
-type SearchResults = Array<{
-    model: string,
-    text: string,
-    score: number,
-    pk: string,
-}>;
-
-/**
  * Type declaration for Props.
  */
 type Props = {
-    search: (string) => void,
+    search: (string) => Promise<any>,
 };
 
 /**
  * Type declaration for State.
  */
 type State = {
-    results: ?SearchResults,
+    results: ?Array<SearchResultType>,
+    value: string,
 }
 
 /**
@@ -48,22 +43,39 @@ class Search extends React.Component<Props, State> {
      */
     props: Props;
 
-    state: State;
-
-    input: HTMLInputElement;
-
-    close: HTMLAnchorElement;
-
-    cache: LRU<string, mixed>;
-
-    search: (string) => Promise<*>;
-
     /**
      * @inheritdoc
      */
-    static defaultProps = {
+    state: State;
 
-    };
+    /**
+     * Reference to the query input element.
+     *
+     * @type {?HTMLInputElement}
+     */
+    input: ?HTMLInputElement;
+
+    /**
+     * Reference to the close button.
+     *
+     * @type {?HTMLAnchorElement}
+     */
+    close: ?HTMLAnchorElement;
+
+    /**
+     * Cache of last queried search results, to speed up UX.
+     *
+     * @type {LRU<string, SearchResultType>}
+     */
+    cache: LRU<string, SearchResultType>;
+
+    /**
+     * The search mutation.
+     *
+     * @param {string} query Search query.
+     * @return {Promise<any>} Results.
+     */
+    search: (query: string) => Promise<any>;
 
     /**
      * @inheritdoc
@@ -73,10 +85,11 @@ class Search extends React.Component<Props, State> {
 
         this.state = {
             results: null,
+            value: '',
         };
 
         this.cache = new LRU({
-            max: 100,
+            max: 25,
         });
 
         this.search = throttle(this.props.search, 200);
@@ -86,16 +99,18 @@ class Search extends React.Component<Props, State> {
      * @inheritdoc
      */
     componentDidMount() {
-        this.input.addEventListener('keyup', this.handleKeyUp);
-        this.input.addEventListener('keydown', this.handleKeyDown);
+        this.input && this.input.addEventListener('keyup', this.handleKeyUp);
+        this.input && this.input.addEventListener('keydown', this.handleKeyDown);
     }
 
     /**
      * @inheritdoc
      */
     componentWillUnmount() {
-        this.input.removeEventListener('keyup', this.handleKeyUp);
-        this.input.removeEventListener('keydown', this.handleKeyDown);
+        document.body && document.body.classList.remove('tm-noscroll');
+
+        this.input && this.input.removeEventListener('keyup', this.handleKeyUp);
+        this.input && this.input.removeEventListener('keydown', this.handleKeyDown);
     }
 
     /**
@@ -103,33 +118,45 @@ class Search extends React.Component<Props, State> {
      *
      * When the box has focus and no input, close the search bar when escape
      * is pressed.
+     *
+     * @param {KeyboardEvent} event The keyboard event.
+     * @returns {void}
      */
     @autobind handleKeyDown(event: KeyboardEvent): void {
-        const value = this.input.value.trim();
+        const value = this.input ? this.input.value.trim() : '';
 
         if (event.keyCode === 27) {
             if (!value) {
-                this.close.click();
+                this.close && this.close.click();
             }
         }
     }
 
     /**
      * Handle the key up event.
+     *
+     * @param {KeyboardEvent} event The keyboard event.
+     * @returns {Promise<void>} Promise that yields the result.
      */
     @autobind async handleKeyUp(event: KeyboardEvent): Promise<void> {
-        const value = this.input.value.trim();
+        const value = this.input ? this.input.value.trim() : '';
 
-        if (this.input.value) {
-            let response;
+        if (value) {
+            let results;
 
             // Check if the result is in the cache.
             if (this.cache.has(value)) {
-                response = this.cache.get(value);
+                results = this.cache.get(value);
             }
             else {
                 try {
-                    response = await this.search(value);
+                    const response = await this.search(value);
+
+                    if (!response.data || !response.data.search) {
+                        return;
+                    }
+
+                    results = response.data.search.results;
                 }
                 catch (error) {
                     return;
@@ -137,16 +164,18 @@ class Search extends React.Component<Props, State> {
             }
 
             // Put it back in the queue (this makes it most recently used).
-            this.cache.set(value, response);
+            this.cache.set(value, results);
 
             // Update state.
             this.setState({
-                results: response.data.search.results,
+                results,
+                value,
             });
         }
         else {
             this.setState({
                 results: null,
+                value,
             });
         }
     }
@@ -174,14 +203,32 @@ class Search extends React.Component<Props, State> {
                     backgroundColor: '#ffffff',
                     top: '81px',
                     zIndex: '2000',
+                    overflow: 'scroll',
                 }}>
-                    <List>
+                    {this.state.results.length > 0 && <List>
                         {this.state.results.map((result, index) => (
-                            <ListItem key={index} className='uk-padding-small'>
-                                {result.model} - {result.text} - {result.score}
+                            <ListItem key={index} className='uk-flex'>
+                                <div className='uk-text-lead uk-text-muted uk-flex-inline uk-flex-center uk-flex-middle' style={{ width: '48px' }}>
+                                    {index + 1}.
+                                </div>
+                                <div>
+                                    <div className='uk-text-lead'>
+                                        <Link to={`${getUrl(result.result)}`}>{result.text}</Link>
+                                    </div>
+                                    <div className='uk-text-meta'>
+                                        {result.description ? `${result.model || ''} — ${result.description}` : result.model}
+                                    </div>
+                                </div>
                             </ListItem>
                         ))}
-                    </List>
+                    </List>}
+                    {this.state.results.length === 0 && <List>
+                        <ListItem key={0} className='uk-flex'>
+                            <div className='uk-text-lead uk-padding-small'>
+                                No results for {this.state.value}.
+                            </div>
+                        </ListItem>
+                    </List>}
                 </div>}
             </Navbar>
         );
@@ -189,13 +236,31 @@ class Search extends React.Component<Props, State> {
 }
 
 const Mutation = gql`
-    mutation search($query: String!) {
+    mutation Search($query: String!) {
         search(query: $query) {
             results {
-                model
-                pk
                 score
                 text
+                description
+                model
+                result {
+                    ...on AlbumType {
+                        id
+                    }
+                    ...on DirectoryType {
+                        id
+                    }
+                    ...on MediaFileType {
+                        id
+                    }
+                    ...on PersonType {
+                        id
+                    }
+                    ...on TagType {
+                        id
+                        label
+                    }
+                }
             }
         }
     }

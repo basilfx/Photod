@@ -107,26 +107,26 @@ class FilmstripFilter(django_filters.FilterSet):
     profile = ProfileFilter()
 
 
-class Tag(DjangoObjectType):
+class TagType(DjangoObjectType):
     class Meta:
         model = models.Tag
         interfaces = (relay.Node, )
         filter_fields = ['label']
 
 
-class Face(DjangoObjectType):
+class FaceType(DjangoObjectType):
     class Meta:
         model = models.Face
         interfaces = (relay.Node, )
 
 
-class Text(DjangoObjectType):
+class TextType(DjangoObjectType):
     class Meta:
         model = models.Text
         interfaces = (relay.Node, )
 
 
-class Person(DjangoObjectType):
+class PersonType(DjangoObjectType):
     class Meta:
         model = models.Person
         interfaces = (relay.Node, )
@@ -137,12 +137,12 @@ class Person(DjangoObjectType):
         return self.faces.count()
 
 
-class Album(DjangoObjectType):
+class AlbumType(DjangoObjectType):
     class Meta:
         model = models.Album
         interfaces = (relay.Node, )
 
-    children = DjangoFilterConnectionField(lambda: Album)
+    children = DjangoFilterConnectionField(lambda: AlbumType)
 
     children_count = graphene.Int()
     total_children_count = graphene.Int()
@@ -169,12 +169,12 @@ class Album(DjangoObjectType):
         ).count()
 
 
-class Directory(DjangoObjectType):
+class DirectoryType(DjangoObjectType):
     class Meta:
         model = models.Directory
         interfaces = (relay.Node, )
 
-    children = DjangoFilterConnectionField(lambda: Directory)
+    children = DjangoFilterConnectionField(lambda: DirectoryType)
 
     children_count = graphene.Int()
     total_children_count = graphene.Int()
@@ -201,7 +201,7 @@ class Directory(DjangoObjectType):
         ).count()
 
 
-class Thumbnail(DjangoObjectType):
+class ThumbnailType(DjangoObjectType):
     class Meta:
         model = models.Thumbnail
         interfaces = (relay.Node, )
@@ -212,7 +212,7 @@ class Thumbnail(DjangoObjectType):
         return reverse(thumbnail, args=[self.media_file_id, self.id])
 
 
-class Filmstrip(DjangoObjectType):
+class FilmstripType(DjangoObjectType):
     class Meta:
         model = models.Filmstrip
         interfaces = (relay.Node, )
@@ -223,21 +223,21 @@ class Filmstrip(DjangoObjectType):
         return reverse(filmstrip, args=[self.media_file_id, self.id])
 
 
-class Palette(DjangoObjectType):
+class PaletteType(DjangoObjectType):
     class Meta:
         model = models.Palette
         interfaces = (relay.Node, )
 
 
-class MediaFile(DjangoObjectType):
+class MediaFileType(DjangoObjectType):
     class Meta:
         model = models.MediaFile
         interfaces = (relay.Node, )
 
     thumbnails = DjangoFilterConnectionField(
-        Thumbnail, filterset_class=ThumbnailFilter)
+        ThumbnailType, filterset_class=ThumbnailFilter)
     filmstrips = DjangoFilterConnectionField(
-        Filmstrip, filterset_class=FilmstripFilter)
+        FilmstripType, filterset_class=FilmstripFilter)
 
     url = graphene.String()
 
@@ -259,14 +259,14 @@ class MediaFile(DjangoObjectType):
         return self.stars.filter(user=context.user).exists()
 
 
-class User(DjangoObjectType):
+class UserType(DjangoObjectType):
     class Meta:
         model = get_user_model()
         exclude_fields = ('password', )
         interfaces = (relay.Node, )
 
 
-class Share(DjangoObjectType):
+class ShareType(DjangoObjectType):
     class Meta:
         model = models.Share
         interfaces = (relay.Node, )
@@ -277,13 +277,13 @@ class Share(DjangoObjectType):
         return reverse(share, args=[self.token])
 
 
-class Job(DjangoObjectType):
+class JobType(DjangoObjectType):
     class Meta:
         model = cli_models.Job
         interfaces = (relay.Node, )
 
 
-class Location(DjangoObjectType):
+class LocationType(DjangoObjectType):
     class Meta:
         model = models.Location
         exclude_fields = ('point', )
@@ -301,9 +301,21 @@ class Location(DjangoObjectType):
             return self.point.y
 
 
-class SearchResult(graphene.ObjectType):
+class SearchResultObjectType(graphene.Union):
+    class Meta:
+        types = (
+            AlbumType,
+            DirectoryType,
+            MediaFileType,
+            PersonType,
+            TagType,
+        )
+
+
+class SearchResultType(graphene.ObjectType):
+    description = graphene.String()
     model = graphene.String()
-    pk = graphene.ID()
+    result = graphene.Field(SearchResultObjectType)
     score = graphene.Float()
     text = graphene.String()
 
@@ -312,7 +324,7 @@ class Search(graphene.Mutation):
     class Input:
         query = graphene.String()
 
-    results = graphene.List(SearchResult)
+    results = graphene.List(SearchResultType)
 
     @staticmethod
     def mutate(root, args, context, info):
@@ -328,9 +340,12 @@ class Search(graphene.Mutation):
             results = []
 
         return Search(results=[
-            SearchResult(
-                model=result.model_name, pk=result.pk, score=result.score,
-                text=str(result.object)
+            SearchResultType(
+                score=result.score,
+                model=result.model_name,
+                text=str(result.object),
+                description=getattr(result.object, "description", ""),
+                result=result.object
             ) for result in results
         ])
 
@@ -377,30 +392,30 @@ class Star(graphene.Mutation):
 class Query(graphene.ObjectType):
     node = relay.Node.Field()
 
-    media_file = relay.Node.Field(MediaFile)
+    media_file = relay.Node.Field(MediaFileType)
     media_files = DjangoFilterConnectionField(
-        MediaFile, filterset_class=MediaFileFilter)
+        MediaFileType, filterset_class=MediaFileFilter)
 
-    tag = relay.Node.Field(Tag)
-    tags = DjangoFilterConnectionField(Tag)
+    tag = relay.Node.Field(TagType)
+    tags = DjangoFilterConnectionField(TagType)
 
-    faces = DjangoFilterConnectionField(Face)
+    faces = DjangoFilterConnectionField(FaceType)
 
-    person = relay.Node.Field(Person)
-    persons = DjangoFilterConnectionField(Person)
+    person = relay.Node.Field(PersonType)
+    persons = DjangoFilterConnectionField(PersonType)
 
-    album = relay.Node.Field(Album)
-    albums = DjangoFilterConnectionField(Album, parent_id=graphene.ID())
+    album = relay.Node.Field(AlbumType)
+    albums = DjangoFilterConnectionField(AlbumType, parent_id=graphene.ID())
 
-    directory = relay.Node.Field(Directory)
+    directory = relay.Node.Field(DirectoryType)
     directories = DjangoFilterConnectionField(
-        Directory, parent_id=graphene.ID(), collapse=graphene.Boolean())
+        DirectoryType, parent_id=graphene.ID(), collapse=graphene.Boolean())
 
-    shares = DjangoFilterConnectionField(Share)
+    shares = DjangoFilterConnectionField(ShareType)
 
-    jobs = DjangoFilterConnectionField(Job)
+    jobs = DjangoFilterConnectionField(JobType)
 
-    me = graphene.Field(User)
+    me = graphene.Field(UserType)
 
     def resolve_albums(self, args, context, info):
         parent_id = args.get('parent_id')
