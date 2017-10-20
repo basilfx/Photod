@@ -1,6 +1,7 @@
 __pycache__
 *.pyc
 
+photod-frontend/stats.json
 photod-frontend/docs/
 photod-frontend/node_modules/
 photod-frontend/public/
