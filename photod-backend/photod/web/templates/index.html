@@ -1,4 +1,6 @@
 {% load tz static %}
+{% load render_bundle from webpack_loader %}
+
 {% get_current_timezone as TIME_ZONE %}
 
 <!DOCTYPE html>
@@ -19,9 +21,7 @@
 
         <title>Photod</title>
 
-        {% if settings.WEBPACK_STYLE_URL %}
-            <link type="text/css" rel="stylesheet" href="{{ settings.WEBPACK_STYLE_URL }}?{{ settings.WEBPACK_VERSION }}">
-        {% endif %}
+        {% render_bundle 'main' 'css' %}
 
         <script type="text/javascript">
             /**
@@ -50,6 +50,6 @@
     </head>
     <body>
         <div id="react"></div>
-        <script type="text/javascript" src="{{ settings.WEBPACK_BUNDLE_URL }}?{{ settings.WEBPACK_VERSION }}"></script>
+        {% render_bundle 'main' 'js' attrs='crossorigin' %}
     </body>
 </html>

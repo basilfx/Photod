@@ -10,11 +10,6 @@ SECRET_KEY = None
 
 ALLOWED_HOSTS = ['*']
 
-WEBPACK_BUNDLE_URL = 'http://localhost:8000/bundle.js'
-WEBPACK_STYLE_URL = False
-
-HTML_MINIFY = False
-
 
 # Django Debug Toolbar
 # https://django-debug-toolbar.readthedocs.io/en/stable/

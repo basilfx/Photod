@@ -19,13 +19,14 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django.contrib.gis',
 
-    'graphene_django',
-    'treebeard',
+    'celery',
     'django_extensions',
     'django_filters',
+    'graphene_django',
     'haystack',
     'haystackbrowser',
-    'celery',
+    'treebeard',
+    'webpack_loader',
 
     'photod.core',
     'photod.api',
@@ -53,7 +54,7 @@ TEMPLATES = [
         'DIRS': [],
         'APP_DIRS': True,
         'OPTIONS': {
-            'debug': DEBUG,
+            'debug': False,
             'context_processors': [
                 'django.template.context_processors.debug',
                 'django.template.context_processors.request',
@@ -120,15 +121,16 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 STATIC_URL = '/static/'
 
 
-# Frontend application settings.
+# Webpack bundle loader.
+# https://github.com/ezhome/django-webpack-loader
 
-WEBPACK_BUNDLE_URL = 'bundle.js'
-WEBPACK_STYLE_URL = 'style.css'
-
-try:
-    from .build import WEBPACK_VERSION
-except ImportError:
-    WEBPACK_VERSION = 'v1'
+WEBPACK_LOADER = {
+    'DEFAULT': {
+        'CACHE': True,
+        'BUNDLE_DIR_NAME': '/',
+        'STATS_FILE': os.path.join(BASE_DIR, '../../photod-frontend', 'stats.json'),  # noqa
+    }
+}
 
 
 # Graphene GraphQL settings.

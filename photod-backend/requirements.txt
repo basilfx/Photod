@@ -14,6 +14,7 @@ django-haystackbrowser>=0.6.2
 django-htmlmin>=0.10.0
 django-sendfile>=0.3.11
 django-treebeard>=4.1.2
+django-webpack-loader>=0.5.0
 django>=1.11.6
 ExifRead>=2.1.2
 face_recognition>=0.1.14

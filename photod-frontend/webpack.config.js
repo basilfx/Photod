@@ -1,6 +1,7 @@
 const path = require('path');
 const webpack = require('webpack');
 
+const BundleTracker = require('webpack-bundle-tracker');
 const CircularDependencyPlugin = require('circular-dependency-plugin');
 const ExtractTextPlugin = require('extract-text-webpack-plugin');
 
@@ -8,6 +9,11 @@ const ExtractTextPlugin = require('extract-text-webpack-plugin');
 const isDevServer = process.argv[1].indexOf('webpack-dev-server') >= 0;
 
 module.exports = {
+    devServer: {
+        headers: {
+            'Access-Control-Allow-Origin': '*',
+        },
+    },
     devtool: 'eval',
     entry: [
         'regenerator-runtime/runtime',
@@ -50,6 +56,11 @@ module.exports = {
             },
         ],
     },
+    output: {
+        filename: 'bundle.[hash].js',
+        path: path.resolve(__dirname, 'public'),
+        publicPath: process.env.PUBLIC_PATH || (isDevServer ? 'http://localhost:8000/' : '/static/'),
+    },
     performance: {
         hints: false,
     },
@@ -72,17 +83,11 @@ module.exports = {
             exclude: /node_modules/,
             failOnError: true,
         }),
+        new BundleTracker({
+            filename: 'stats.json',
+            indent: '  ',
+        }),
     ],
-    devServer: {
-        headers: {
-            'Access-Control-Allow-Origin': '*',
-        },
-    },
-    output: {
-        filename: 'bundle.js',
-        path: path.resolve(__dirname, 'public'),
-        publicPath: process.env.PUBLIC_PATH || (isDevServer ? 'http://localhost:8000/' : '/static/'),
-    },
     resolve: {
         modules: [
             path.resolve(__dirname, 'src'),
