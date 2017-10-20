@@ -30,7 +30,10 @@ const fragmentMatcher = new IntrospectionFragmentMatcher({
 });
 
 const client = new ApolloClient({
-    link: createHttpLink({ uri: '/graphql' }),
+    link: createHttpLink({
+        uri: '/graphql',
+        credentials: 'include',
+    }),
     cache: new InMemoryCache({
         fragmentMatcher,
     }),
