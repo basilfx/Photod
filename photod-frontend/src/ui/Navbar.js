@@ -1,8 +1,6 @@
 // @flow
 
-// import autobind from 'autobind-decorator';
-
-import React from 'react';
+import * as React from 'react';
 
 import type { ComponentClass } from './types';
 
@@ -15,7 +13,7 @@ type NavbarPosition = 'left' | 'center' | 'right';
  * Type declaration for Props.
  */
 type Props = {
-    children?: React.Element<*>,
+    children?: React.Node,
     className: string;
     componentClass?: ComponentClass,
     position?: NavbarPosition,

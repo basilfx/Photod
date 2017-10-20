@@ -1,6 +1,6 @@
-// import autobind from 'autobind-decorator';
+// @flow
 
-import React from 'react';
+import * as React from 'react';
 
 import IconnavItem from './IconnavItem';
 
@@ -15,7 +15,7 @@ type IconnavDirection = 'horizontal' | 'vertical';
  * Type declaration for Props.
  */
 type Props = {
-    children?: React.Element<IconnavItem>,
+    children: ?React.ChildrenArray<React.Element<typeof IconnavItem>>,
     className: string,
     componentClass?: ComponentClass,
     direction?: IconnavDirection,

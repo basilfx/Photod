@@ -1,6 +1,6 @@
 // @flow
 
-import React from 'react';
+import * as React from 'react';
 
 import type { ComponentClass } from './types';
 
@@ -31,12 +31,13 @@ type ButtonType = 'button' | 'reset' | 'submit';
  * Type declaration for Props.
  */
 type Props = {
-    children?: React.Element<*>,
+    disabled: boolean,
+    children?: React.Node,
     className: string,
     componentClass?: ComponentClass,
     buttonStyle?: ButtonStyle,
     buttonSize?: ButtonSize,
-    onClick?: (Event) => void,
+    onClick?: (Event) => void | () => void,
     type?: ButtonType,
 };
 
@@ -55,6 +56,7 @@ export default class Button extends React.Component<Props> {
      * @inheritdoc
      */
     static defaultProps = {
+        disabled: false,
         className: '',
         componentClass: 'button',
         buttonStyle: 'default',
@@ -68,6 +70,7 @@ export default class Button extends React.Component<Props> {
     render() {
         const className = `uk-button uk-button-${String(this.props.buttonStyle)} uk-button-${String(this.props.buttonSize)} ${this.props.className}`;
         const props = {
+            disabled: this.props.disabled,
             className: className.trim(),
             onClick: this.props.onClick,
             type: this.props.type,

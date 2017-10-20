@@ -2,7 +2,7 @@
 
 import autobind from 'autobind-decorator';
 
-import React from 'react';
+import * as React from 'react';
 
 import PropTypes from 'prop-types';
 
@@ -13,12 +13,20 @@ import type { ErrorHelp } from './types';
 /**
  * Different types of inputs.
  */
-type InputType = 'text' | 'password' | 'email' | 'radio' | 'checkbox' | 'hidden';
+type InputType =
+    'checkbox' |
+    'email' |
+    'hidden' |
+    'password' |
+    'select' |
+    'text' |
+    'textarea';
 
 /**
  * Type declaration for Props.
  */
 type Props = {
+    children?: React.Node,
     className: string,
     errorHelp?: ErrorHelp,
     multiple: boolean,
@@ -36,9 +44,9 @@ export default class Input extends React.Component<Props> {
     /**
      * The rendered input element.
      *
-     * @type {HTMLInputElement}
+     * @type {?HTMLInputElement}
      */
-    input: HTMLInputElement;
+    input: ?(HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement);
 
     /**
      * @inheritdoc
@@ -66,15 +74,21 @@ export default class Input extends React.Component<Props> {
      * @return {mixed} Form control value.
      */
     @autobind getValue(): mixed {
+        if (!this.input) {
+            throw new Error('Cannot get value of unbound input.');
+        }
+
+        const input: any = this.input;
+
         if (this.props.type === 'file') {
             if (this.props.multiple) {
-                return this.input.files;
+                return input.files;
             }
 
-            return this.input.files[0];
+            return input.files[0];
         }
         else if (this.props.type === 'checkbox') {
-            return this.input.checked;
+            return input.checked;
         }
 
         return this.input.value;
@@ -86,19 +100,22 @@ export default class Input extends React.Component<Props> {
     render() {
         const { errorHelp, name, validate, value, className, onChange, ...props } = this.props;
 
+        // Fix Flow errors by redefining props.
+        const newProps: any = props;
+
         // The value of a file input cannot be set.
         if (this.props.type !== 'file') {
             if (this.props.type === 'checkbox') {
-                props.checked = !!value;
+                newProps.checked = !!value;
             }
             else {
-                props.value = value;
+                newProps.value = value;
             }
         }
 
         // Improve the onChange event, if set.
         if (onChange) {
-            props.onChange = event => {
+            newProps.onChange = event => {
                 onChange(name, this.getValue());
             };
         }
@@ -113,6 +130,9 @@ export default class Input extends React.Component<Props> {
         else if (this.props.type === 'textarea') {
             type = 'uk-textarea';
         }
+        else if (this.props.type === 'select') {
+            type = 'uk-select';
+        }
         else {
             type = 'uk-input';
         }
@@ -124,6 +144,13 @@ export default class Input extends React.Component<Props> {
         if (this.props.type === 'textarea') {
             control = (
                 <textarea ref={element => (this.input = element)} className={newClassName} name={name} {...props} />
+            );
+        }
+        else if (this.props.type === 'select') {
+            control = (
+                <select ref={element => (this.input = element)} className={newClassName} name={name} {...props}>
+                    {this.props.children}
+                </select>
             );
         }
         else {

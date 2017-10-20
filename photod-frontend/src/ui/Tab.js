@@ -1,6 +1,6 @@
 // @flow
 
-import React from 'react';
+import * as React from 'react';
 
 import TabItem from './TabItem';
 
@@ -10,7 +10,7 @@ import type { ComponentClass } from './types';
  * Type declaration for Props.
  */
 type Props = {
-    children?: React.Element<TabItem>,
+    children: ?React.ChildrenArray<React.Element<typeof TabItem>>,
     className: string,
     componentClass?: ComponentClass,
     divider?: boolean,

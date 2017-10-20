@@ -1,6 +1,6 @@
 // @flow
 
-import React from 'react';
+import * as React from 'react';
 
 import BreadcrumbItem from './BreadcrumbItem';
 
@@ -10,7 +10,7 @@ import type { ComponentClass } from './types';
  * Type declaration for Props.
  */
 type Props = {
-    children?: React.Element<BreadcrumbItem>,
+    children: ?React.ChildrenArray<React.Element<typeof BreadcrumbItem>>,
     className: string,
     componentClass?: ComponentClass,
 };

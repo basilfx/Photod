@@ -1,6 +1,6 @@
 // @flow
 
-import React from 'react';
+import * as React from 'react';
 
 import PropTypes from 'prop-types';
 
@@ -20,7 +20,7 @@ validator.notNull = val => val !== null;
  * Type declaration for Props.
  */
 type Props = {
-    children?: React.Element<*>,
+    children?: React.Node,
     errorHelp: ErrorHelp,
     getValue: () => Values,
     name: string,

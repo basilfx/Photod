@@ -3,7 +3,7 @@
 /**
  * Type declaration for Values.
  */
-export type Values = mixed | {
+export type Values = any | {
     [string]: Values,
 };
 

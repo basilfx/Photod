@@ -2,7 +2,7 @@
 
 import autobind from 'autobind-decorator';
 
-import React from 'react';
+import * as React from 'react';
 
 import PropTypes from 'prop-types';
 
@@ -14,11 +14,13 @@ import type { Values, Errors, NestedComponent } from './types';
  * Type declaration for Props.
  */
 type Props = {
-    children: React.Element<*>,
+    children: React.Node,
     className?: string,
     name?: string,
-    onInvalidSubmit?: (Errors) => any,
-    onValidSubmit?: (Values) => any,
+    onAfterSubmit?: () => void,
+    onBeforeSubmit?: () => void,
+    onInvalidSubmit?: (Errors) => ?Promise<any>,
+    onValidSubmit?: (Values) => ?Promise<any>,
     onValues?: (Values) => Values,
 };
 
@@ -122,9 +124,11 @@ export default class Form extends React.Component<Props> {
      * This method will throw an error if it is invoked from a child form. Use
      * the parent form instead.
      *
-     * @return {void}
+     * @param {?Event} event Potential browser event.
+     * @return {Promise<void>} Promise that resolves whenever submission is
+     *                         finished.
      */
-    @autobind handleSubmit(event?: Event): void {
+    @autobind async handleSubmit(event: ?Event): Promise<void> {
         if (event) {
             event.preventDefault();
         }
@@ -137,31 +141,44 @@ export default class Form extends React.Component<Props> {
             );
         }
 
-        // Clear the form errors.
-        this.clearErrors();
+        try {
+            // Notify that form submission is about to start.
+            if (this.props.onBeforeSubmit) {
+                this.props.onBeforeSubmit();
+            }
 
-        // Invoke validation, then pass it on.
-        const errors = this.validate();
+            // Clear the form errors.
+            this.clearErrors();
 
-        if (errors === null) {
-            const values = this.getValues();
+            // Invoke validation, then pass it on.
+            const errors = this.validate();
 
-            if (this.props.onValidSubmit) {
-                this.props.onValidSubmit(values);
+            if (errors === null) {
+                const values = this.getValues();
+
+                if (this.props.onValidSubmit) {
+                    await this.props.onValidSubmit(values);
+                }
+            }
+            else if (errors) {
+                this.setErrors(errors);
+
+                // Invoke user method.
+                if (this.props.onInvalidSubmit) {
+                    await this.props.onInvalidSubmit(errors);
+                }
+            }
+            else {
+                throw new Error(
+                    `Errors should be null, or an object, got ${String(errors)}.`
+                );
             }
         }
-        else if (errors) {
-            this.setErrors(errors);
-
-            // Invoke user method.
-            if (this.props.onInvalidSubmit) {
-                this.props.onInvalidSubmit(errors);
+        finally {
+            // Notify user that form submission is done.
+            if (this.props.onAfterSubmit) {
+                this.props.onAfterSubmit();
             }
-        }
-        else {
-            throw new Error(
-                `Errors should be null, or an object, got ${String(errors)}.`
-            );
         }
     }
 

@@ -1,6 +1,6 @@
 // @flow
 
-import React from 'react';
+import * as React from 'react';
 
 import type { ComponentClass } from './types';
 
@@ -9,7 +9,7 @@ import type { ComponentClass } from './types';
  */
 type Props = {
     active?: boolean,
-    children?: React.Element<*>,
+    children?: React.Node,
     className: string,
     componentClass?: ComponentClass,
 };
