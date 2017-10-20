@@ -304,7 +304,7 @@ export default class Thumbnail extends React.Component<Props> {
 }
 
 Thumbnail.fragment = gql`
-    fragment Thumbnail on MediaFile {
+    fragment Thumbnail on MediaFileType {
         id
         path
         name
