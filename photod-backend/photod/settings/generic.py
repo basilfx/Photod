@@ -205,3 +205,5 @@ HTML_MINIFY = True
 # Other settings
 
 MAPZEN_API_KEY = None
+APPEND_HTML_HEAD = ''
+APPEND_HTML_BODY = ''

@@ -47,9 +47,11 @@
                 return '{{ TIME_ZONE|safe }}';
             }
         </script>
+        {{ settings.APPEND_HTML_HEAD|safe }}
     </head>
     <body>
         <div id="react"></div>
         {% render_bundle 'main' 'js' attrs='crossorigin' %}
+        {{ settings.APPEND_HTML_BODY|safe
     </body>
 </html>
